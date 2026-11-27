@@ -1,6 +1,6 @@
 import torch.nn as nn
 import torch
-from phast.embedding import PhysEmbedding
+from phast.embedding import PhysEmbedding, PhysRef
 from torch_scatter import scatter
 from torch_geometric.nn.dense import DenseGATConv, DenseGCNConv
 from torch_geometric.nn import global_mean_pool
@@ -251,14 +251,20 @@ class ProxyEmbeddingModel(nn.Module):
         #     n_elements = max(alphabet) + 1
         # else:
         #     n_elements = comp_size
+
+        embedded_atomic_properties = PhysRef.default_properties + ["atomic_weight"]
+        embedded_atomic_properties.remove("atomic_volume")
+
         if self.use_comp_phys_embeds:
             self.phys_emb = PhysEmbedding(
                 z_emb_size=comp_phys_embeds["z_emb_size"],
                 period_emb_size=comp_phys_embeds["period_emb_size"],
                 group_emb_size=comp_phys_embeds["group_emb_size"],
-                properties_proj_size=comp_phys_embeds["properties_proj_size"],
+
+                properties_proj_size=0, # comp_phys_embeds["properties_proj_size"],
                 n_elements=max(alphabet) + 1,
                 final_proj_size=comp_hidden_channels,
+                properties=[],
             )
         else:
             self.comp_emb_mlp = mlp_from_layers(
