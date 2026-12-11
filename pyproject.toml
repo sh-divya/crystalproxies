@@ -1,6 +1,6 @@
 [project]
 name = "dave"
-version = "2.0.9"
+version = "2.0.10"
 description = "DAVE proxy for the Crystals GFlowNet - Conventional cell @ MatBench Eform"
 authors = [
     { name="vict0rsch", email=" <vsch@pm.me>" },
@@ -34,7 +34,7 @@ dependencies = [
     "rich>=13.5.2",
     "lmdb>=1.4.1",
     "sqlalchemy>=2.0.0",
-    "wandb>=0.31.2",
+    "wandb >=0.15.11,<0.29",
 ]
 
 [build-system]
