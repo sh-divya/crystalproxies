@@ -4,44 +4,42 @@ You can look at training results [here](https://wandb.ai/crystal-gfns?shareProfi
 
 ## Requirements
 
+The code runs on python>=3.10,<3.14, and the required packages can be installed using uv or pip.
+
 This package should always be installable as
 
 ```bash
-pip install .
-# or
-pip install -e .
+uv python pin 3.13
+uv sync
 ```
 
-The code runs on python>=3.9,<3.12, and the required packages can be installed using
+For TOML file installation through pip
+
+```bash
+python -m pip install -U pip setuptools wheel ninja
+python -m pip install "torch>=2.0.1" --index-url https://download.pytorch.org/whl/cu126
+python -m pip install --no-build-isolation torch-scatter
+pip install .
+# or pip install -e .
+```
+
+Using the provided requirements file, an older version of DAVE that uses an older set of atomic properties from mendeleev will be used during training. It works with python 3.09 and 3.10
 
 ```bash
 pip install -r requirements_base.txt
 ```
-Followed by installing Phast and torch-geomtric dependencies using
+Followed by installing Phast and torch-geometric dependencies using
 ```bash
 pip install -r requirements_extra.txt
 ```
 
-If you are experiencing dependencies issues, here is a working configuration:
+Similarly for the same older python version, if you are experiencing dependencies issues, here is a working configuration:
 
 ```bash
 python -m pip install torch==2.0.1+cu117 --extra-index-url https://download.pytorch.org/whl/cu117
 python -m pip install torch-scatter torch-geometric -f https://data.pyg.org/whl/torch-2.0.1+cu117.html
 pip install torchmetrics torchvision lightning lightning-cloud lightning-utilities black click flake8 matplotlib numpy oauthlib pandas pandocfilters Pillow pymatgen scikit-learn scipy setuptools sympy wandb wheel phast minydra faenet pyxtal
 ```
-
-## Ionic Conductivity
-
-Dataset can downloaded using functions in utils/mp.py
-The model can then be trained using utils/ic\_run.py
-The dataset class in utils/crystal\_data.py is being modified
-to match cdvae pipleline.
-
-## CDVAE Baseline Datasets
-
-The CDVAE [paper](https://arxiv.org/abs/2110.06197) and repository provides 3 datasets that we will use as baselines for GFlowNet training. The dataset code is under proxies/data.py and can be trained using run.py.
-
-The 'config' folder will contain configurations/hyperparameter dictionaries to search over or use and train.
 
 ## Wandb sweeps
 
@@ -52,10 +50,3 @@ The 'config' folder will contain configurations/hyperparameter dictionaries to s
 `sbatch sweep_mlp.sh` which contains `wandb agent --count 5 mila-ocp/ocp/sweep_id`. The count specificies the number of hyperparam settings to test. To launch several agents (i.e. gpus), use `sbtach --array=0-5`.
 4. **Visualise** the results in sweeps section of wandb, under the ActiveLearningMaterials repo.
 
-# Python version
-
-Currently incompatible with Python >= 3.12 because
-
-```txt
-mendeleev (0.14.0) requires Python >=3.8.1,<3.12
-```
