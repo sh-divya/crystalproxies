@@ -1,6 +1,6 @@
 [project]
 name = "dave"
-version = "2.0.9"
+version = "2.0.10"
 description = "DAVE proxy for the Crystals GFlowNet - Conventional cell @ MatBench Eform"
 authors = [
     { name="vict0rsch", email=" <vsch@pm.me>" },
